@@ -18,6 +18,7 @@ nav:
       - examples/5_waves_survey.ipynb
       - examples/6_jade_data.ipynb
       - examples/7_jedi_data.ipynb
+      - examples/8_juno_trajectory.ipynb
   - API Reference:
       - api/index.md
       - config: api/config.md

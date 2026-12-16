@@ -1,24 +1,20 @@
 import datetime as dt
 import logging
 from pathlib import Path
-from typing import Optional
 
-import matplotlib.colors as colors
 import numpy as np
 import pandas as pd
-from matplotlib import axes
-
-from junopy import index
+from matplotlib import axes, colors
 
 
-class WavesSurveyData(object):
+class WavesSurveyData:
     def __init__(
         self,
-        start: Optional[dt.datetime] = None,
-        stop: Optional[dt.datetime] = None,
-        filename: Optional[Path] = None,
-        freq_low: Optional[float] = None,
-        freq_high: Optional[float] = None,
+        start: dt.datetime | None = None,
+        stop: dt.datetime | None = None,
+        filename: Path | None = None,
+        freq_low: float | None = None,
+        freq_high: float | None = None,
         is_hdf: bool = False,
     ):
         """
@@ -38,7 +34,7 @@ class WavesSurveyData(object):
                 self.read_hdf5_file(filename)
             else:
                 self.filename = filename
-                self._parse_waves_file()
+                self._parse_waves_survey_file()
                 self._convert_to_hdf()
 
         if start and stop:
@@ -52,7 +48,7 @@ class WavesSurveyData(object):
         if freq_high:
             self.channels = self.channels[self.channels["freq"] <= freq_high]
 
-    def _parse_waves_file(self):
+    def _parse_waves_survey_file(self):
         """
         Parse a Waves-survey file.
         2 lines can be ignored.
@@ -169,7 +165,7 @@ class WavesSurveyData(object):
         use_log_scale: bool = True,
         cbar_label: str = "",
         **kwargs,
-    ) -> None:
+    ) -> axes.Axes:
         """
         Plot Waves-Survey Spectra  (Freq vs time).
 
@@ -242,54 +238,6 @@ class WavesSurveyData(object):
         # bar.set_ticks(ticker.LogLocator(base=10, numticks=3, subs='all'))
 
         return ax
-
-
-def get_waves_data_for_date(
-    date: dt.datetime,
-    start: dt.datetime | None = None,
-    stop: dt.datetime | None = None,
-) -> tuple[WavesSurveyData | None, WavesSurveyData | None]:
-    """
-    Get the electric and magnetic field data from the Waves survey dataset.
-
-    Args:
-        start (dt.datetime): Start time for the observations.
-        stop (dt.datetime): Stop time for the observations.
-
-    Returns:
-        electric_spectra (WavesSurveyData | None): The electric field spectra.
-        magnetic_spectra (WavesSurveyData | None): The magnetic field spectra.
-    """
-
-    # data_folder = config.ConfigVars.get("WAVES_SURVEY_DATA_DIR")
-
-    if not start:
-        start = dt.datetime(date.year, date.month, date.day, 0, 0, 0, 1)
-    if not stop:
-        stop = dt.datetime(date.year, date.month, date.day, 23, 59, 59, 99999)
-
-    waves_index = index.IndexFile(dataset="waves-survey", do_download=False)
-    waves_files = waves_index.get_files_between_dates(
-        start, stop, do_download=True, sid="SURVEY"
-    )
-
-    waves_files = [
-        f.with_suffix(".hdf5") if f.with_suffix(".hdf5").exists() else f
-        for f in waves_files
-    ]
-
-    for wfile in waves_files:
-        is_hdf = wfile.suffix.lower() == ".hdf5"
-        if "_E_" in str(wfile):
-            waves_psd_electric = WavesSurveyData(
-                filename=wfile, start=start, stop=stop, is_hdf=is_hdf
-            )
-        else:
-            waves_psd_magnetic = WavesSurveyData(
-                filename=wfile, start=start, stop=stop, is_hdf=is_hdf
-            )
-
-    return waves_psd_electric, waves_psd_magnetic
 
 
 # def merge_waves_survey_data(w1: WavesSurveyData, w2: WavesSurveyData) -> WavesSurveyData:

@@ -138,8 +138,8 @@ class IndexFile:
         if sid:
             mask &= self.df["SID"].str.contains(sid)
 
-        if self.dataset == "waves-survey":
-            for s in ["BINT", "BUNC", "EINT", "EUNC"]:
+        if "waves" in self.dataset:
+            for s in ["BINT", "BUNC", "EINT", "EUNC", "NBS"]:
                 mask &= ~(self.df["PRODUCT_ID"].str.contains(s))
 
         df_filtered = self.df.loc[

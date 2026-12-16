@@ -5,7 +5,7 @@ PDS_URL = "https://pds-ppi.igpp.ucla.edu/data/"
 
 DATA_IDS = {
     "mag": "JNO-J-3-FGM-CAL-V1.0",
-    "waves-burst": "JNO-E_J_SS-WAV-3-CDR-BSTFULL-V1.0",
+    "waves-burst": "JNO-E_J_SS-WAV-3-CDR-BSTFULL-V2.0",
     "waves-survey": "JNO-E_J_SS-WAV-3-CDR-SRVFULL-V2.0",
     "jedi": "JNO-J-JED-3-CDR-V1.0",
     "jade": "JNO-J_SW-JAD-3-CALIBRATED-V1.0",
@@ -33,7 +33,8 @@ SID = {
     "mag_1s": "SS 1 SECOND",  # For magnetometer data, junopy defaults to
     "mag_64s": "SS 1 MINUTE",  # the Juno_JSS coordinate system.
     "mag_native": "SUNSTATE",
-    "waves_survey": "SURVEY",  # Identified both E and B spectra in survey mode.
+    "waves_survey": "SURVEY",  # Identify both E and B spectra in survey mode.
+    "waves_burst": "BURST",  # Identify both E and B spectra in burst mode.
     "jedi_electrons": "ERSESP",  # prefix 'HI' for high-res, 'LO' for low-res, or leave as is for both.
     "jedi_protons": "ERSTOFXER",  # prefix 'HI' for high-res, 'LO' for low-res, or leave as is for both.
     "jedi_heavies": "NONPTOFXPHR",
